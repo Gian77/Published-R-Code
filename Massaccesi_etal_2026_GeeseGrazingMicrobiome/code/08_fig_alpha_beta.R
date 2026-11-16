@@ -1,5 +1,5 @@
 # ==============================================================================
-# 12_fig_alpha_beta.R  -- assemble the merged diversity figure (old Fig 1 alpha
+# 08_fig_alpha_beta.R  -- assemble the merged diversity figure (old Fig 1 alpha
 #   + old Fig 2 beta in a single 12-panel figure) and the PERMANOVA effect-size
 #   figure, both from artefacts already produced by 04_alpha.R / 05_beta.R
 #   (no rarefaction or permutation is repeated here).
@@ -11,8 +11,13 @@
 #
 # Inputs : datasets/phyloseq/panels_{alpha,beta}.rds  (04_alpha.R, 05_beta.R)
 #          results/{adonis_results,pairwise_adonis}.csv          (05_beta.R)
-# Outputs: figures/Fig_2_beta_permanova.pdf        <- FINAL Fig 2: PCoA + dispersion
-#                                                     + flipped grey PERMANOVA (a-e)
+# Outputs: figures/Fig_2_beta_permanova.pdf        <- FINAL Fig 2 as submitted:
+#                                                     PCoA + dispersion + flipped grey
+#                                                     PERMANOVA (a-f), R2 labels at ONE
+#                                                     decimal (26.3%***, 45.7%***, ...)
+#                                                     so they match the main text, and
+#                                                     the none/low/high legend inside
+#                                                     panel d
 #          figures/Fig_1_alpha_beta.pdf            (12-panel alpha+beta merge, a-l)
 #          figures/Fig_2_permanova.pdf             (standalone R2 barplot)
 #          figures/Fig_1_alpha_beta_permanova.pdf  (13-panel variant, a-m)
@@ -76,7 +81,10 @@ ggsave(file.path(FIG_DIR, "Fig_1_alpha_beta.pdf"), Fig1, width = 9.5, height = 1
 message("[fig] figures/Fig_1_alpha_beta.pdf")
 
 # ------------------------------------------------- PERMANOVA effect sizes -----
-r2_df <- adonis_r2_df()
+# R2 labels at ONE decimal, matching the manuscript text ("grazing explaining
+# 26.3% of fungal and 45.7% of prokaryotic community variation")
+r2_df <- adonis_r2_df() %>%
+  mutate(label = sprintf("%.1f%%%s", 100 * R2, ifelse(stars == "ns", "", stars)))
 write.csv(r2_df, file.path(TAB_DIR, "adonis_effect_sizes.csv"), row.names = FALSE)
 print(r2_df)
 
@@ -95,7 +103,9 @@ message("[fig] figures/Fig_2_permanova.pdf")
 # drift apart wherever the y-axis tick labels differ in width, so the panel edges
 # no longer line up between rows. The Fungi/Prokaryotes row labels are therefore
 # added as a separate left-hand column rather than per row with title_block().
-PERM_YLIM <- c(0, 1.18 * max(100 * r2_df$R2))
+# head-room for the labels: at one decimal they are a character longer, and
+# "64.8%**" must not run into the panel edge
+PERM_YLIM <- c(0, 1.25 * max(100 * r2_df$R2))
 
 # One text scale for the whole figure. The ordination/dispersion panels come out
 # of 05_beta.R at 7-8 pt, which is too small once the figure is placed in the
@@ -139,36 +149,37 @@ perm_panel <- function(marker_label, grey) {
     theme(plot.margin = PAN_MARGIN)
 }
 
-# legend without the "Geese" title, and matching the enlarged panel text
-geese_legend_fig2 <- get_legend(
-  restyle(panels_beta$fungi[[1]]) +
-    theme(legend.position = "bottom", legend.title = element_blank(),
-          legend.text = element_text(size = AX_TITLE),
-          legend.box.margin = margin(0, 0, 0, 0)))
+# the none/low/high legend sits INSIDE panel d's empty upper-right corner, so no
+# legend row is needed under the figure (this is the layout submitted to the journal)
+legend_inside <- function(p)
+  p + theme(legend.position = "inside",
+            legend.position.inside = c(0.80, 0.80),
+            legend.title = element_blank(),
+            legend.text  = element_text(size = AX_TITLE),
+            legend.background = element_blank(),
+            legend.key = element_blank())
 
 beta_panels <- list(
   restyle(panels_beta$fungi[[1]]),                          # a  PCoA
   tighten_x(restyle(panels_beta$fungi[[3]], md = TRUE)),    # b  dispersion
   perm_panel("Fungi", MARKER_GREYS[["Fungi"]]),             # c  PERMANOVA
-  restyle(panels_beta$prokaryote[[1]]),                     # d
+  legend_inside(restyle(panels_beta$prokaryote[[1]])),      # d  PCoA + legend
   tighten_x(restyle(panels_beta$prokaryote[[3]], md = TRUE)), # e
   perm_panel("Prokaryotes", MARKER_GREYS[["Prokaryotes"]])) # f
 
 beta_grid <- ggarrange(plotlist = beta_panels, ncol = 3, nrow = 2, align = "hv",
                        widths = c(1.2, 0.95, 1.5),
-                       labels = letters[1:6], font.label = LAB, legend = "none")
+                       labels = letters[1:6], font.label = LAB)  # no `legend =`: it would strip panel d's
 
 row_titles <- gridExtra::arrangeGrob(
   grid::textGrob("Fungi",       rot = 90, gp = grid::gpar(fontsize = 12, fontface = "bold")),
   grid::textGrob("Prokaryotes", rot = 90, gp = grid::gpar(fontsize = 12, fontface = "bold")),
   ncol = 1)
 
-Fig2 <- gridExtra::arrangeGrob(
-  gridExtra::arrangeGrob(row_titles, beta_grid, ncol = 2,
-                         widths = unit.c(unit(0.55, "cm"), unit(1, "null"))),
-  geese_legend_fig2,
-  ncol = 1, heights = unit.c(unit(1, "null"), unit(0.8, "cm")))
-ggsave(file.path(FIG_DIR, "Fig_2_beta_permanova.pdf"), Fig2, width = 11, height = 6.4)
+Fig2 <- gridExtra::arrangeGrob(row_titles, beta_grid, ncol = 2,
+                               widths = unit.c(unit(0.55, "cm"), unit(1, "null")))
+ggsave(file.path(FIG_DIR, "Fig_2_beta_permanova.pdf"), Fig2,
+       width = 726.75 / 72, height = 430.75 / 72)   # submitted page size
 message("[fig] figures/Fig_2_beta_permanova.pdf")
 
 # ------------------------------- variant: the same 12 panels + PERMANOVA (m) ---

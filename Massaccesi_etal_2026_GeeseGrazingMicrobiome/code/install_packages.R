@@ -17,8 +17,10 @@ ensure <- function(pkgs, installer) {
 }
 
 # --- CRAN packages ---
+# patchwork: Figure 5 assembly (14/16); microeco: only needed by the optional
+# 11_functional_traits.R (it ships the FungalTraits + FAPROTAX 1.2.12 databases)
 cran <- c("ggpubr", "multcompView", "ggrepel", "ggtext",
-          "lazyeval", "BiocManager")
+          "lazyeval", "BiocManager", "patchwork", "microeco")
 ensure(cran, function(p) install.packages(p))
 
 # --- Bioconductor packages ---

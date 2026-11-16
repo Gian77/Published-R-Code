@@ -1,5 +1,5 @@
 # ==============================================================================
-# 13_fig_maaslin3_combined.R -- MaAsLin3 results as ONE two-panel figure:
+# 09_fig_maaslin3_combined.R -- MaAsLin3 results as ONE two-panel figure:
 #   A = per-marker coefficient summary plots (the content of Fig_10_maaslin3_summary)
 #   B = counts of significant associations by direction (the content of Fig_9_maaslin3)
 # A is given the larger share of the page; B sits centred underneath it.
@@ -7,7 +7,7 @@
 # This is an ADDITIONAL figure: Fig_9_maaslin3.pdf / Fig_10_maaslin3_summary.pdf and
 # the Figures_final/Fig_4, Fig_5 slots they feed are left exactly as they are.
 #
-# Nothing is refitted here -- the panels are rebuilt from what 11_maaslin3.R already
+# Nothing is refitted here -- the panels are rebuilt from what 07_maaslin3.R already
 # wrote to results/maaslin3_<marker>/, so this script is cheap to re-run.
 #
 # Two colour versions of panel B are written, identical in every other respect:
@@ -16,7 +16,7 @@
 #     abundance facets in MaAsLin3's magenta, the prevalence facets in its teal,
 #     with the lighter tint of each for "depleted" and full strength for "enriched"
 #
-# Inputs : results/maaslin3_{fungi,prokaryote}/{all,significant}_results.tsv (11_maaslin3.R)
+# Inputs : results/maaslin3_{fungi,prokaryote}/{all,significant}_results.tsv (07_maaslin3.R)
 #          datasets/phyloseq/physeq_{fungi,prokaryote}_clean.rds  (taxonomy labels)
 # Outputs: figures/Fig_4_5_maaslin3_combined.pdf
 #          figures/Fig_4_5_maaslin3_combined_v2.pdf
@@ -30,7 +30,7 @@ ROOT <- local({
 source(file.path(ROOT, "functions", "00_setup.R"))
 suppressPackageStartupMessages(library(maaslin3))
 
-# Same text scale as the final Fig 2 (see code/12_fig_alpha_beta.R), so axis text and
+# Same text scale as the final Fig 2 (see code/08_fig_alpha_beta.R), so axis text and
 # axis titles match across the manuscript figures.
 AX_TEXT   <- 10   # tick labels
 AX_TITLE  <- 11   # axis titles
@@ -49,7 +49,7 @@ harmonise <- function(p) {
 
 # ------------------------------------------------------- A: summary plots -----
 # Reuses MaAsLin3's own plotting code on the unmodified results on disk, with OTU
-# IDs relabelled to "<deepest classified rank> (OTU_ID)" -- same as 11_maaslin3.R.
+# IDs relabelled to "<deepest classified rank> (OTU_ID)" -- same as 07_maaslin3.R.
 summary_panel <- function(marker, physeq) {
   out <- maaslin_dir(marker)
   res <- read.delim(file.path(out, "all_results.tsv"))

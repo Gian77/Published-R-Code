@@ -1,5 +1,5 @@
 # ==============================================================================
-# 11_maaslin3.R  -- MaAsLin3 differential abundance + prevalence modelling of
+# 07_maaslin3.R  -- MaAsLin3 differential abundance + prevalence modelling of
 #                   Geese grazing level, for fungi and prokaryotes.
 # MaAsLin3 models both the abundance (of present features) and the prevalence
 # (presence/absence) associations, which DESeq2 does not.

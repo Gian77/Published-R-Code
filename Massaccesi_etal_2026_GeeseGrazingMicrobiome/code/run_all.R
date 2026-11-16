@@ -9,8 +9,12 @@
 #
 #     Rscript code/05_beta.R
 #
-# Steps 05 (permutation tests) and 11 (MaAsLin3 model fitting) are the slow ones.
-# Everything else runs in seconds to minutes.
+# Steps 05 (permutation tests) and 07 (MaAsLin3 model fitting) are the slow ones;
+# everything else runs in seconds to minutes. Step 11 (functional annotations)
+# needs the microeco package; its outputs are shipped in datasets/, so it is
+# skipped here by default -- uncomment it to recompute them. Step 12 exports the
+# PICRUSt2 input; PICRUSt2 2.6.2 itself runs outside R (misc/run_picrust2.sh)
+# and the three output files used by 13/15 are shipped in datasets/picrust2/.
 # ==============================================================================
 
 ROOT <- local({
@@ -27,12 +31,19 @@ scripts <- file.path(CODE_DIR, c(
   # ---- core analyses ----
   "04_alpha.R",                   # Hill-number alpha diversity       -> Fig 1
   "05_beta.R",                    # PCoA, dispersion, PERMANOVA       -> Fig 2 panels + tables
-  "07_unique_otus.R",             # per-phylum OTU richness           -> Fig 3
-  "11_maaslin3.R",                # MaAsLin3 abundance + prevalence   -> Fig 4 halves
+  "06_unique_otus.R",             # per-phylum OTU richness           -> Fig 3
+  "07_maaslin3.R",                # MaAsLin3 abundance + prevalence   -> Fig 4 halves
   # ---- figure assembly (no new computation) ----
-  "12_fig_alpha_beta.R",          # beta panels + PERMANOVA effect sizes -> final Fig 2
-  "13_fig_maaslin3_combined.R",   # MaAsLin3 as one two-panel figure     -> final Fig 4
-  "14_fig3_single_row.R"          # Fig 3 re-laid out as a single row
+  "08_fig_alpha_beta.R",          # beta panels + PERMANOVA effect sizes -> final Fig 2
+  "09_fig_maaslin3_combined.R",   # MaAsLin3 as one two-panel figure     -> final Fig 4
+  "10_fig3_single_row.R",         # Fig 3 re-laid out as a single row
+  # ---- predicted functions (revision; Fig 5) ----
+  # "11_functional_traits.R",     # optional: re-derive FungalTraits/FAPROTAX annotations (microeco)
+  # "12_picrust2_input.R",        # optional: re-export the PICRUSt2 input files
+  "13_fig_functions_selected.R",  # selection (A/D/M/R) + stats (TSS)  -> func_selected_*.csv
+  "14_fig_functions_heatmap.R",   # final Fig 5 heatmap + dots (3 style variants)
+  "15_functions_selected_rarefied.R",   # same stats on the even-depth rarefaction + comparison
+  "16_fig_functions_heatmap_rarefied.R" # Fig 5, rarefied replicate (plain style)
 ))
 
 for (s in scripts) {

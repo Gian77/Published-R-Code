@@ -1,5 +1,5 @@
 # ==============================================================================
-# 07_unique_otus.R  -- per-sample OTU richness WITHIN each phylum, compared
+# 06_unique_otus.R  -- per-sample OTU richness WITHIN each phylum, compared
 #   across grazing levels. Only phyla with a SIGNIFICANT difference (Kruskal-
 #   Wallis, BH across phyla) are plotted, as median/IQR pointrange (alpha style)
 #   with pairwise-Wilcoxon compact-letter groups. "Unclassified" is dropped --
@@ -17,7 +17,7 @@ ROOT <- local({
 })
 source(file.path(ROOT, "functions", "00_setup.R"))
 
-# phylum_richness() now lives in 00_setup.R -- 14_fig3_single_row.R needs it too.
+# phylum_richness() now lives in 00_setup.R -- 10_fig3_single_row.R needs it too.
 
 analyse_marker <- function(marker) {
   physeq <- readRDS(file.path(PROC_DIR, sprintf("physeq_%s_rar.rds", marker)))
