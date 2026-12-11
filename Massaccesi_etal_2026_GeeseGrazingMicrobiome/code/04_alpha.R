@@ -81,7 +81,7 @@ Fig1 <- ggarrange(block_fungi, block_prok, ncol = 2, nrow = 1)
 ggsave(file.path(FIG_DIR, "Fig_1_alpha.pdf"), Fig1, width = 11, height = 3.2)
 message("[fig] figures/Fig_1_alpha.pdf")
 
-# keep the bare panels so code/12_fig_alpha_beta.R can re-assemble them together
+# keep the bare panels so code/08_fig_alpha_beta.R can re-assemble them together
 # with the beta panels without re-running the 100 rarefactions
 saveRDS(list(fungi = panels_fungi, prokaryote = panels_prok),
         file.path(PROC_DIR, "panels_alpha.rds"))

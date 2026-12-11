@@ -1,5 +1,5 @@
 # ==============================================================================
-# 14_fig3_single_row.R -- single-row variant of Fig 3 (per-phylum OTU richness):
+# 10_fig3_single_row.R -- single-row variant of Fig 3 (per-phylum OTU richness):
 #   every significant phylum in ONE row instead of the 6-per-row wrap, with the
 #   "Marker: Phylum" strip labels broken over several lines so they fit above the
 #   narrower panels.
@@ -7,13 +7,13 @@
 # This is an ADDITIONAL figure: figures/Fig_3_phylum_richness.pdf and the
 # Figures_final/Fig_3 slot it feeds are left exactly as they are.
 #
-# Same numbers as 07_unique_otus.R -- Kruskal-Wallis (BH across phyla) for which
+# Same numbers as 06_unique_otus.R -- Kruskal-Wallis (BH across phyla) for which
 # phyla are shown, pairwise Wilcoxon (BH) for the compact-letter groups -- read
 # back from the tables that script wrote rather than recomputed, so the two
 # figures can never disagree about which phyla are significant.
 #
 # Inputs : datasets/phyloseq/physeq_{fungi,prokaryote}_rar.rds
-#          results/phylum_richness_tests_{fungi,prokaryote}.csv   (07_unique_otus.R)
+#          results/phylum_richness_tests_{fungi,prokaryote}.csv   (06_unique_otus.R)
 # Outputs: figures/Fig_3_phylum_richness_singlerow.pdf
 # ==============================================================================
 

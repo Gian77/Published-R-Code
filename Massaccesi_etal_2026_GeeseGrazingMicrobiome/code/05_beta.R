@@ -99,7 +99,7 @@ Fig2 <- ggarrange(block_fungi, block_prok, ncol = 1, nrow = 2)
 ggsave(file.path(FIG_DIR, "Fig_2_beta.pdf"), Fig2, width = 9, height = 6.5)
 message("[fig] figures/Fig_2_beta.pdf")
 
-# keep the bare panels for the merged alpha+beta figure (see code/12_fig_alpha_beta.R)
+# keep the bare panels for the merged alpha+beta figure (see code/08_fig_alpha_beta.R)
 saveRDS(list(fungi      = list(p_pcoa_fungi, p_cap_fungi, p_disp_fungi),
              prokaryote = list(p_pcoa_prok,  p_cap_prok,  p_disp_prok)),
         file.path(PROC_DIR, "panels_beta.rds"))
